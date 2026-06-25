@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wed Cinema - Intelligent Cross-Device Handshake Gateway</title>
+    <style>
+        :root {
+            --studio-navy: #0f172a;
+            --studio-slate: #334155;
+            --brand-gold: #d97706;
+            --surface-bg: #f8fafc;
+            --glass-white: rgba(255, 255, 255, 0.95);
+            --border-soft: #e2e8f0;
+            --success-green: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #090d16;
+            color: var(--studio-navy);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Top Bar Control Layer */
+        .top-navbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+        }
+
+        .back-action-link {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s ease;
+        }
+
+        .back-action-link:hover {
+            color: #ffffff;
+        }
+
+        .studio-branding-tag {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* Split Screen Architectural Component */
+        .split-gateway-modal {
+            background: var(--glass-white);
+            width: 100%;
+            max-width: 960px;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            display: flex;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 60px;
+        }
+
+        /* Left Side: QR Core Handover Panel */
+        .qr-handover-panel {
+            flex: 1.2;
+            padding: 50px 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid var(--border-soft);
+        }
+
+        .instruction-header {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--brand-gold);
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .qr-display-frame {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-soft);
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .qr-display-frame img {
+            display: block;
+            max-width: 200px;
+            width: 100%;
+        }
+
+        /* Reactive WebSocket Connection Status Simulation Badge */
+        .device-sync-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--studio-slate);
+            margin-bottom: 20px;
+            border: 1px solid var(--border-soft);
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: var(--brand-gold);
+            border-radius: 50%;
+            animation: pulse-glow 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse-glow {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 1; background-color: var(--success-green); }
+            100% { transform: scale(0.9); opacity: 0.6; }
+        }
+
+        .steps-instruction-list {
+            list-style: none;
+            width: 100%;
+            max-width: 320px;
+            text-align: left;
+        }
+
+        .steps-instruction-list li {
+            font-size: 14px;
+            color: var(--studio-slate);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .steps-instruction-list li::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background: var(--brand-gold);
+            border-radius: 50%;
+        }
+
+        /* Right Side: Optional Local Upload Panel */
+        .local-dropzone-panel {
+            flex: 0.8;
+            padding: 50px 40px;
+            background: #fdfdfd;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .optional-split-tag {
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #ffffff;
+            border: 1px solid var(--border-soft);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .dropzone-box {
+            width: 100%;
+            max-width: 260px;
+            height: 260px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #ffffff;
+        }
+
+        .dropzone-box:hover {
+            border-color: var(--brand-gold);
+            background: #fffbeb;
+        }
+
+        .dropzone-box svg {
+            margin-bottom: 15px;
+            transition: transform 0.2s ease;
+        }
+
+        .dropzone-box:hover svg {
+            transform: translateY(-4px);
+        }
+
+        .dropzone-box h4 {
+            font-size: 14px;
+            color: var(--studio-navy);
+            margin-bottom: 6px;
+        }
+
+        .dropzone-box p {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .optional-footer-label {
+            margin-top: 25px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Context Navbar Layer -->
+    <div class="top-navbar">
+        <a href="#" class="back-action-link" onclick="alert('Navigating back to entry platform step.')">
+            &#8592; Back
+        </a>
+        <div class="studio-branding-tag">THE WED CINEMA</div>
+        <div style="width: 60px;"></div>
+    </div>
+
+    <!-- Main Architectural Container Block representing upgraded 02 PC User.jpg -->
+    <div class="split-gateway-modal">
+        
+        <!-- Left Column Block -->
+        <div class="qr-handover-panel">
+            <div class="instruction-header">Capture Selfie As Passport Photos</div>
+            
+            <div class="qr-display-frame">
+                <!-- Fallback premium wireframe representation of target placeholder QR -->
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='1.5'><rect x='2' y='2' width='6' height='6'/><rect x='16' y='2' width='6' height='6'/><rect x='2' y='16' width='6' height='6'/><path d='M16 16h2v2h-2zm4 4h2v2h-2zm-2 0h2v-2h-2zm4-4h-2v2h2z'/></svg>" alt="Handshake Communication Link Matrix QR">
+            </div>
+
+            <!-- WebSocket connection handshake synchronization simulation element -->
+            <div class="device-sync-badge">
+                <div class="pulse-indicator" id="syncPulse"></div>
+                <span id="syncText">Awaiting Desktop-to-Mobile Scan Link...</span>
+            </div>
+
+            <ul class="steps-instruction-list">
+                <li>Scan the QR code with your mobile device</li>
+                <li>Follow native prompts to capture a clean selfie</li>
+                <li>Return to your desktop computer screen instantly</li>
+            </ul>
+        </div>
+
+        <!-- Right Column Block -->
+        <div class="local-dropzone-panel">
+            <div class="optional-split-tag">&</div>
+            
+            <!-- File System Intercept Dropzone Layer -->
+            <div class="dropzone-box" onclick="triggerLocalUploadMock()">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <h4>Drop Your Images</h4>
+                <p>As Passport Photos Style</p>
+            </div>
+
+            <div class="optional-footer-label">Optional Access Route</div>
+        </div>
+
+    </div>
+
+    <script>
+        // Real-time UI feedback loop tracking execution simulation
+        function triggerLocalUploadMock() {
+            alert('Autonomous Product Engine Note: Initializing system file picker intercept. Local files undergo algorithmic client-side dimensions checks before bucket submission paths are opened.');
+        }
+
+        // Live visual socket heartbeat loop mockup simulation
+        setTimeout(() => {
+            const pulse = document.getElementById('syncPulse');
+            const txt = document.getElementById('syncText');
+            if(pulse && txt) {
+                txt.innerText = "Mobile session handshake established. Synchronizing...";
+                pulse.style.backgroundColor = "#10b981";
+            }
+        }, 6000);
+    </script>
+</body>
+</html>
